@@ -68,12 +68,13 @@ vim.api.nvim_set_keymap('v', 'YY', '"+yy', { noremap = true, silent = true })
 -- Open main.* file
 vim.keymap.set('n', '<leader>m', function()
   local files = vim.fn.glob('main.*', false, true)
+  if #files == 0 then files = vim.fn.glob('src/main.*', false, true) end
   if #files > 0 then
     vim.cmd('e ' .. files[1])
   else
-    print 'No main file found in current directory'
+    print 'No main file found in current directory or src/'
   end
-end, { desc = 'Open main file in current directory' })
+end, { desc = 'Open main file in current directory or src/' })
 
 require('vim._core.ui2').enable {
   enable = true, -- Whether to enable or disable the UI.
