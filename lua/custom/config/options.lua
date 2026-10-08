@@ -10,6 +10,9 @@ vim.o.mouse = 'a'
 -- scroll one line per mouse wheel tick
 vim.o.mousescroll = 'ver:1,hor:1'
 
+-- scroll by screen line when lines wrap
+vim.o.smoothscroll = true
+
 -- -- Tab
 vim.o.tabstop = 4
 vim.o.softtabstop = 4

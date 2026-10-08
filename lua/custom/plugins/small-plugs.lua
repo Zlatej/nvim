@@ -6,8 +6,8 @@ vim.pack.add { 'https://github.com/mg979/vim-visual-multi' }
 
 -- Smooth scrolling
 -- https://github.com/karb94/neoscroll.nvim
-vim.pack.add { 'https://github.com/karb94/neoscroll.nvim' }
-require('neoscroll').setup { duration_multiplier = 0.33 }
+-- vim.pack.add { 'https://github.com/karb94/neoscroll.nvim' }
+-- require('neoscroll').setup { duration_multiplier = 0.33 }
 
 -- Animated cursor
 -- https://github.com/sphamba/smear-cursor.nvim
