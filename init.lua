@@ -777,6 +777,9 @@ do
       -- This may be unwanted, since they displace some of your code
       if client and client:supports_method('textDocument/inlayHint', event.buf) then
         map('<leader>th', function() vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled { bufnr = event.buf }) end, '[T]oggle Inlay [H]ints')
+
+        -- Show inlay hints by default for Go
+        if client.name == 'gopls' then vim.lsp.inlay_hint.enable(true, { bufnr = event.buf }) end
       end
     end,
   })
@@ -789,7 +792,10 @@ do
     clangd = {},
     gopls = {
       settings = {
-        gopls = { gofumpt = true },
+        gopls = {
+          gofumpt = true,
+          hints = { parameterNames = true },
+        },
       },
     },
     pyright = {},
@@ -868,6 +874,8 @@ do
   vim.list_extend(ensure_installed, {
     -- You can add other tools here that you want Mason to install
     'prettierd',
+    'isort',
+    'black',
   })
 
   require('mason-tool-installer').setup { ensure_installed = ensure_installed }
