@@ -14,6 +14,7 @@ require('colorizer').setup {
     'typescriptreact',
     'vue',
     'svelte',
+    'toml',
   },
   user_default_options = { tailwind = true },
 }
