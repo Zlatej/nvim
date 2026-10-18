@@ -990,10 +990,12 @@ do
     },
 
     sources = {
-      default = { 'lazydev', 'lsp', 'path', 'snippets', 'buffer' },
+      default = { 'lazydev', 'lsp', 'c23_keywords', 'path', 'snippets', 'buffer' },
       providers = {
         -- Completes module names in `require(...)`, including plugins lua_ls has not loaded yet
         lazydev = { name = 'LazyDev', module = 'lazydev.integrations.blink', score_offset = 100 },
+        -- C23 keywords clangd doesn't complete yet
+        c23_keywords = { name = 'C23', module = 'custom.c23_keywords' },
       },
     },
 
