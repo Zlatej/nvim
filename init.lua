@@ -818,8 +818,14 @@ do
     -- rust_analyzer = {},
     angularls = {},
     cssls = {},
+    -- PHP
+    intelephense = {},
+    -- HTML (also inside .php templates)
+    html = {
+      filetypes = { 'html', 'php' },
+    },
     emmet_language_server = {
-      filetypes = { 'html', 'css', 'scss', 'less', 'javascriptreact', 'typescriptreact' },
+      filetypes = { 'html', 'php', 'css', 'scss', 'less', 'javascriptreact', 'typescriptreact' },
     },
     tombi = {},
 
@@ -1049,6 +1055,7 @@ do
     'scss',
     'jsdoc',
     'python',
+    'php',
   }
   require('nvim-treesitter').install(parsers)
 
